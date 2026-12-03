@@ -141,4 +141,44 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* Brand-colored keyboard focus on every interactive element */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #385942;
+    outline-offset: 2px;
+  }
+  .dark :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: #7ea68a;
+  }
+
+  ::selection {
+    background: #d9e4dc;
+    color: #1c1c1c;
+  }
+  .dark ::selection {
+    background: #2e4735;
+    color: #e5e1db;
+  }
+
+  /* Themed scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d8cfc2 transparent;
+  }
+  .dark * {
+    scrollbar-color: #2e2d2a transparent;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

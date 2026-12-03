@@ -46,9 +46,9 @@ const VoicePage: React.FC = () => {
         <div>
           <h1 className="text-3xl font-normal flex items-center gap-2.5 font-serif text-[#1c1c1c] dark:text-white">
             <Mic className="w-7 h-7 text-[#385942] dark:text-[#7ea68a]" />
-            Voice Lab
+            Voices
           </h1>
-          <p className="text-[#5c5852] dark:text-[#a39e95] text-xs mt-1">Clone voices or choose from our premium library.</p>
+          <p className="text-[#5c5852] dark:text-[#a39e95] text-xs mt-1">Clone a voice or pick one from the library.</p>
         </div>
         <button
           onClick={() => setShowCreatePanel(true)}
@@ -67,18 +67,18 @@ const VoicePage: React.FC = () => {
                 "w-11 h-11 rounded-full flex items-center justify-center border",
                 voice.source === 'pre-made' 
                   ? "bg-[#385942]/10 border-[#385942]/20 text-[#385942] dark:text-[#7ea68a]" 
-                  : "bg-purple-100 dark:bg-purple-500/10 border-purple-200/30 text-purple-650 dark:text-purple-400"
+                  : "bg-[#f3eee5] dark:bg-[#1a1917] border-[#ebdcd0] dark:border-[#201f1c] text-[#5c5852] dark:text-[#a39e95]"
               )}>
                 <Mic className="w-4.5 h-4.5" />
               </div>
               <div>
                 <h3 className="text-sm font-semibold text-[#1c1c1c] dark:text-zinc-200">{voice.name}</h3>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#5c5852] dark:text-[#a39e95] border border-[#ebdcd0] dark:border-[#201f1c] px-2 py-0.5 rounded-full">{voice.source}</span>
+                  <span className="text-[11px] font-medium text-[#5c5852] dark:text-[#a39e95] border border-[#ebdcd0] dark:border-[#201f1c] px-2 py-0.5 rounded-full">{voice.source}</span>
                 </div>
               </div>
             </div>
-            <button className="p-2.5 text-[#5c5852] dark:text-[#a39e95] hover:text-[#1c1c1c] dark:hover:text-white rounded-full hover:bg-[#faf8f5] dark:hover:bg-[#1a1917] transition-colors cursor-pointer border border-transparent hover:border-[#ebdcd0] dark:hover:border-[#201f1c]">
+            <button aria-label={`Play ${voice.name}`} className="p-2.5 text-[#5c5852] dark:text-[#a39e95] hover:text-[#1c1c1c] dark:hover:text-white rounded-full hover:bg-[#faf8f5] dark:hover:bg-[#1a1917] transition-colors cursor-pointer border border-transparent hover:border-[#ebdcd0] dark:hover:border-[#201f1c]">
               <Play className="w-3.5 h-3.5 fill-current" />
             </button>
           </div>
@@ -86,18 +86,19 @@ const VoicePage: React.FC = () => {
       </div>
 
       {showCreatePanel && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-in fade-in duration-300">
+        <div role="dialog" aria-modal="true" aria-label="Create new voice" onKeyDown={(e) => e.key === "Escape" && setShowCreatePanel(false)} className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 animate-in fade-in duration-200">
           <Card className="w-full max-w-md bg-[#faf8f5] dark:bg-[#121211] border-[#ebdcd0] dark:border-[#201f1c] text-[#1c1c1c] dark:text-[#e5e1db] shadow-2xl rounded-2xl overflow-hidden">
             <CardHeader className="border-b border-[#ebdcd0]/60 dark:border-[#201f1c] pb-4">
               <CardTitle className="text-lg font-normal font-serif flex items-center gap-2.5 text-[#1c1c1c] dark:text-white">
                 <Plus className="w-4.5 h-4.5 text-[#385942] dark:text-[#7ea68a]" />
-                Create New Voice
+                New voice
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-6 space-y-4 font-sans">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#5c5852] dark:text-[#a39e95]">Voice Name</label>
+                <label htmlFor="voice-name" className="text-xs font-semibold text-[#5c5852] dark:text-[#a39e95]">Voice name</label>
                 <input
+                  id="voice-name"
                   type="text"
                   value={newVoiceName}
                   onChange={(e) => setNewVoiceName(e.target.value)}
@@ -112,8 +113,8 @@ const VoicePage: React.FC = () => {
                   <Music className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#1c1c1c] dark:text-zinc-200">Upload voice sample</p>
-                  <p className="text-[10px] text-[#5c5852] dark:text-[#a39e95] mt-0.5">MP3 or WAV files up to 10MB</p>
+                  <p className="text-sm font-semibold text-[#1c1c1c] dark:text-zinc-200">Upload a voice sample</p>
+                  <p className="text-xs text-[#5c5852] dark:text-[#a39e95] mt-0.5">MP3 or WAV files up to 10MB</p>
                 </div>
               </div>
 

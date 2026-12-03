@@ -42,17 +42,14 @@ const DemoSection: React.FC = () => {
 
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="text-center mb-16 space-y-3">
-          <h2 className="text-xs font-semibold font-mono tracking-widest text-[#385942] dark:text-[#7ea68a] uppercase">
-            Showcase
-          </h2>
-          <motion.h3 
+          <motion.h2 
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-3xl md:text-5xl font-normal tracking-tight text-[#1c1c1c] dark:text-white font-serif"
           >
-            See the magic in <span className="italic text-[#385942] dark:text-[#7ea68a]">perfect action</span>
-          </motion.h3>
+            See original footage and synced results side by side
+          </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -60,7 +57,7 @@ const DemoSection: React.FC = () => {
             transition={{ delay: 0.1 }}
             className="text-[#5c5852] dark:text-[#a39e95] text-base sm:text-lg max-w-xl mx-auto font-sans"
           >
-            Experience how our AI transforms original footage into naturally spoken clips.
+            Play the original, hear the voice, then watch the generated clips.
           </motion.p>
         </div>
 
@@ -73,7 +70,7 @@ const DemoSection: React.FC = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.6 }}
             >
-              <Card className="overflow-hidden border-[#ebdcd0] dark:border-[#201f1c] bg-[#fdfdfc]/80 dark:bg-[#121211]/80 backdrop-blur-md hover:border-[#385942] dark:hover:border-[#7ea68a] transition-all duration-350 shadow-sm">
+              <Card className="overflow-hidden border-[#ebdcd0] dark:border-[#201f1c] bg-[#fdfdfc]/80 dark:bg-[#121211]/80 backdrop-blur-md hover:border-[#385942] dark:hover:border-[#7ea68a] transition-all duration-300 shadow-sm">
                 <CardHeader className="pb-4">
                   <div className="flex items-center gap-3">
                     <div className="p-2.5 rounded-full border border-[#ebdcd0] dark:border-[#201f1c] text-[#385942] dark:text-[#7ea68a] bg-[#faf8f5] dark:bg-[#0d0d0c]">
@@ -96,7 +93,7 @@ const DemoSection: React.FC = () => {
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-[#fdfdfc] dark:bg-[#121211] relative">
                         <div className="absolute inset-0 z-0 opacity-[0.03] bg-[radial-gradient(#808080_1px,transparent_1px)] [background-size:16px_16px]"></div>
-                        <Mic className="w-12 h-12 text-[#385942] dark:text-[#7ea68a] mb-4 animate-pulse relative z-10" />
+                        <Mic className="w-12 h-12 text-[#385942] dark:text-[#7ea68a] mb-4 motion-safe:animate-pulse relative z-10" />
                         <audio src={demo.src} controls className="w-full relative z-10" />
                       </div>
                     )}

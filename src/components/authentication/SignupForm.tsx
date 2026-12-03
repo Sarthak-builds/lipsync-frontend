@@ -55,7 +55,7 @@ const SignupForm: React.FC = () => {
           {theme === "dark" ? (
             <Sun className="w-4 h-4 text-zinc-400 hover:text-yellow-400 transition-colors" />
           ) : (
-            <Moon className="w-4 h-4 text-zinc-550 hover:text-blue-600 transition-colors" />
+            <Moon className="w-4 h-4 text-zinc-500 hover:text-blue-600 transition-colors" />
           )}
         </button>
       </div>
@@ -90,11 +90,13 @@ const SignupForm: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-xs font-semibold tracking-wide text-[#5c5852] dark:text-[#a39e95]">
+                <label htmlFor="firstName" className="text-xs font-semibold tracking-wide text-[#5c5852] dark:text-[#a39e95]">
                   First Name
                 </label>
                 <input
                   type="text"
+                  id="firstName"
+                  autoComplete="given-name"
                   name="firstName"
                   value={first_name}
                   onChange={handleChange}
@@ -103,11 +105,13 @@ const SignupForm: React.FC = () => {
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold tracking-wide text-[#5c5852] dark:text-[#a39e95]">
+                <label htmlFor="lastName" className="text-xs font-semibold tracking-wide text-[#5c5852] dark:text-[#a39e95]">
                   Last Name
                 </label>
                 <input
                   type="text"
+                  id="lastName"
+                  autoComplete="family-name"
                   name="lastName"
                   value={last_name}
                   onChange={handleChange}
@@ -119,11 +123,13 @@ const SignupForm: React.FC = () => {
 
             <div className="space-y-3">
               <div className="space-y-1">
-                <label className="text-xs font-semibold tracking-wide text-[#5c5852] dark:text-[#a39e95]">
+                <label htmlFor="email" className="text-xs font-semibold tracking-wide text-[#5c5852] dark:text-[#a39e95]">
                   Email Address
                 </label>
                 <input
                   type="email"
+                  id="email"
+                  autoComplete="email"
                   name="email"
                   value={email}
                   onChange={handleChange}
@@ -132,11 +138,13 @@ const SignupForm: React.FC = () => {
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold tracking-wide text-[#5c5852] dark:text-[#a39e95]">
+                <label htmlFor="password" className="text-xs font-semibold tracking-wide text-[#5c5852] dark:text-[#a39e95]">
                   Password
                 </label>
                 <input
                   type="password"
+                  id="password"
+                  autoComplete="new-password"
                   name="password"
                   value={password}
                   onChange={handleChange}
@@ -165,11 +173,11 @@ const SignupForm: React.FC = () => {
             </p>
             
             <div className="text-center border-t border-[#ebdcd0]/60 dark:border-[#201f1c] pt-4">
-              <p className="text-xs text-zinc-450 dark:text-zinc-500 leading-normal">
+              <p className="text-xs text-zinc-500 dark:text-zinc-500 leading-normal">
                 By registering, you agree to our{" "}
-                <a href="#" className="underline hover:text-[#1c1c1c] dark:hover:text-zinc-205 transition-colors">Terms of Service</a>
+                <a href="#" className="underline hover:text-[#1c1c1c] dark:hover:text-zinc-200 transition-colors">Terms of Service</a>
                 {" "}and{" "}
-                <a href="#" className="underline hover:text-[#1c1c1c] dark:hover:text-zinc-205 transition-colors">Privacy Policy</a>.
+                <a href="#" className="underline hover:text-[#1c1c1c] dark:hover:text-zinc-200 transition-colors">Privacy Policy</a>.
               </p>
             </div>
           </div>
@@ -202,7 +210,7 @@ const SignupForm: React.FC = () => {
               "The rendering quality and natural acoustics of LipSync AI is unmatched. Getting lip movements to sync perfectly with synthetic voiceovers is *effortless*."
             </p>
             <footer className="text-xs font-mono text-zinc-400 flex items-center gap-2">
-              <span className="w-4 h-[1px] bg-zinc-550"></span>
+              <span className="w-4 h-[1px] bg-zinc-500"></span>
               <span>A Very Happy Creator</span>
             </footer>
           </blockquote>

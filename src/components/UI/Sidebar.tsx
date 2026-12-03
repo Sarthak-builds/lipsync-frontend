@@ -42,16 +42,15 @@ const Sidebar: React.FC<SidebarProps> = ({ className, onClose }) => {
       >
         {/* Brand Header */}
         <div className="h-16 flex items-center justify-between px-4 border-b border-[#ebdcd0]/40 dark:border-[#201f1c] mb-6">
-          {(!isCollapsed || window.innerWidth < 768) && (
-            <div className="flex items-center gap-2.5 font-bold text-base tracking-tight font-sans text-[#1c1c1c] dark:text-white">
-              <img src={logoImage} className="w-6.5 h-6.5 rounded-full object-cover border border-[#ebdcd0] dark:border-[#201f1c]" alt="Logo" />
-              LIPSYNC AI
-            </div>
-          )}
+          <div className={cn("flex items-center gap-2.5 font-semibold text-base tracking-tight font-sans text-[#1c1c1c] dark:text-white", isCollapsed && "md:hidden")}>
+            <img src={logoImage} className="w-6.5 h-6.5 rounded-full object-cover border border-[#ebdcd0] dark:border-[#201f1c]" alt="" />
+            LIPSYNC AI
+          </div>
 
           <div className="flex items-center gap-1">
             <button
               onClick={onClose}
+              aria-label="Close navigation menu"
               className="md:hidden p-2 rounded-full hover:bg-[#faf8f5] dark:hover:bg-[#0d0d0c] text-[#5c5852] dark:text-[#a39e95] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
@@ -59,6 +58,8 @@ const Sidebar: React.FC<SidebarProps> = ({ className, onClose }) => {
 
             <button
               onClick={() => setIsCollapsed(!isCollapsed)}
+              aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-expanded={!isCollapsed}
               className={cn(
                 "hidden md:block p-2 rounded-full hover:bg-[#faf8f5] dark:hover:bg-[#0d0d0c] text-[#5c5852] dark:text-[#a39e95] transition-colors cursor-pointer",
                 isCollapsed ? "mx-auto" : ""
@@ -75,7 +76,7 @@ const Sidebar: React.FC<SidebarProps> = ({ className, onClose }) => {
             <NavLink
               key={item.path}
               to={item.path}
-              onClick={() => window.innerWidth < 768 && onClose?.()}
+              onClick={onClose}
               className={({ isActive }) =>
                 cn(
                   "flex items-center gap-3 px-3 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 group border border-transparent",
@@ -106,16 +107,16 @@ const Sidebar: React.FC<SidebarProps> = ({ className, onClose }) => {
           <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             className={cn(
-              "flex items-center gap-3 p-2 rounded-full text-[11px] font-semibold text-[#5c5852] dark:text-[#a39e95] hover:bg-[#faf8f5] dark:hover:bg-[#0d0d0c] hover:text-[#1c1c1c] dark:hover:text-white transition-colors w-full group cursor-pointer",
+              "flex items-center gap-3 p-2 rounded-full text-xs font-semibold text-[#5c5852] dark:text-[#a39e95] hover:bg-[#faf8f5] dark:hover:bg-[#0d0d0c] hover:text-[#1c1c1c] dark:hover:text-white transition-colors w-full group cursor-pointer",
               isCollapsed && "md:justify-center"
             )}
           >
             {theme === "dark" ? (
-              <Sun className="w-4 h-4 group-hover:text-yellow-400 transition-colors" />
+              <Sun className="w-4 h-4 group-hover:text-[#7ea68a] transition-colors" />
             ) : (
               <Moon className="w-4 h-4 group-hover:text-[#385942] transition-colors" />
             )}
-            <span className={cn("md:block", isCollapsed ? "md:hidden" : "block")}>Toggle Theme</span>
+            <span className={cn("md:block", isCollapsed ? "md:hidden" : "block")}>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
           </button>
 
           <a
@@ -123,12 +124,12 @@ const Sidebar: React.FC<SidebarProps> = ({ className, onClose }) => {
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              "flex items-center gap-3 p-2 rounded-full text-[11px] font-semibold text-[#5c5852] dark:text-[#a39e95] hover:bg-[#faf8f5] dark:hover:bg-[#0d0d0c] hover:text-[#1c1c1c] dark:hover:text-white transition-colors group",
+              "flex items-center gap-3 p-2 rounded-full text-xs font-semibold text-[#5c5852] dark:text-[#a39e95] hover:bg-[#faf8f5] dark:hover:bg-[#0d0d0c] hover:text-[#1c1c1c] dark:hover:text-white transition-colors group",
               isCollapsed && "md:justify-center"
             )}
           >
             <div className="w-5 h-5 rounded-full bg-[#f3eee5] dark:bg-[#1a1917] flex items-center justify-center shrink-0 border border-[#ebdcd0]/60 dark:border-[#201f1c]">
-              <span className="text-[9px] font-bold text-[#385942] dark:text-[#7ea68a]">S</span>
+              <span className="text-[11px] font-bold text-[#385942] dark:text-[#7ea68a]">S</span>
             </div>
             <div className={cn("flex flex-col md:block", isCollapsed ? "md:hidden" : "block")}>
               <span className="group-hover:text-[#385942] dark:group-hover:text-[#7ea68a] transition-colors">@sarthakbuilds</span>

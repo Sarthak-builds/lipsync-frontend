@@ -111,9 +111,9 @@ const Home: React.FC = () => {
               aria-label="Toggle theme"
             >
               {theme === "dark" ? (
-                <Sun className="w-3.5 h-3.5 text-zinc-400 hover:text-yellow-400 transition-colors" />
+                <Sun className="w-3.5 h-3.5 text-zinc-400 hover:text-[#7ea68a] transition-colors" />
               ) : (
-                <Moon className="w-3.5 h-3.5 text-zinc-650 hover:text-blue-600 transition-colors" />
+                <Moon className="w-3.5 h-3.5 text-zinc-600 hover:text-[#385942] transition-colors" />
               )}
             </button>
 
@@ -156,6 +156,8 @@ const Home: React.FC = () => {
             {/* Mobile Nav Button */}
             <button
               onClick={() => setMobileNavOpen(!mobileNavOpen)}
+              aria-label={mobileNavOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileNavOpen}
               className="md:hidden p-2 rounded-full border border-[#ebdcd0] dark:border-[#201f1c] bg-transparent hover:bg-[#f3eee5] dark:hover:bg-[#1a1917] transition-colors cursor-pointer text-[#5c5852] dark:text-[#a39e95]"
             >
               {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -239,9 +241,12 @@ const Home: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 text-[#385942] dark:text-[#7ea68a]" />
             <span>AI Voice Localization</span>
             <span className="w-[1px] h-3 bg-[#ebdcd0] dark:bg-[#201f1c]"></span>
-            <span className="flex items-center gap-0.5 text-[#1c1c1c] dark:text-[#e5e1db] hover:text-[#385942] dark:hover:text-[#608c6c] transition-colors cursor-pointer">
-              Explore templates <ChevronRight className="w-3.5 h-3.5" />
-            </span>
+            <button
+              onClick={() => scrollToSection('demo')}
+              className="flex items-center gap-0.5 text-[#1c1c1c] dark:text-[#e5e1db] hover:text-[#385942] dark:hover:text-[#608c6c] transition-colors cursor-pointer"
+            >
+              See examples <ChevronRight className="w-3.5 h-3.5" />
+            </button>
           </motion.div>
 
           {/* Wispr Flow Editorial Styled Headline */}
@@ -249,12 +254,13 @@ const Home: React.FC = () => {
             variants={containerVariants}
             initial="hidden"
             animate="visible"
+            aria-label={titleText}
             className="text-4xl sm:text-5xl md:text-7xl font-normal tracking-tight text-[#1c1c1c] dark:text-white leading-[1.1] font-serif max-w-3xl mx-auto"
           >
             {titleText.split(" ").map((word, wordIdx) => {
               const isItalic = word.toLowerCase().includes("synchronized") || word.toLowerCase().includes("instantly.");
               return (
-                <span key={wordIdx} className="inline-block mr-3.5 sm:mr-4.5 last:mr-0">
+                <span key={wordIdx} aria-hidden="true" className="inline-block mr-3.5 sm:mr-4.5 last:mr-0">
                   {word.split("").map((letter, letterIdx) => (
                     <motion.span
                       key={letterIdx}
@@ -277,7 +283,7 @@ const Home: React.FC = () => {
             variants={fadeInUp}
             className="text-base sm:text-lg md:text-xl text-[#5c5852] dark:text-[#a39e95] max-w-2xl mx-auto leading-relaxed font-sans"
           >
-            Flow brings voices to life. Transform standard recordings into perfectly synchronized visuals. Create localized videos with editorial precision and zero effort.
+            LipSync brings voices to life. Transform standard recordings into perfectly synchronized visuals. Create localized videos with editorial precision and zero effort.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -291,7 +297,7 @@ const Home: React.FC = () => {
               to={isAuthenticated ? "/clips" : "/register"}
               className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3 bg-[#385942] hover:bg-[#2d4735] dark:bg-[#4b7358] dark:hover:bg-[#3d5e48] text-white rounded-full font-semibold text-sm tracking-wide transition-all shadow-md group cursor-pointer"
             >
-              Start Creating Now
+              Start creating
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
             <button
@@ -315,8 +321,8 @@ const Home: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-tr from-[#385942]/5 via-transparent to-transparent opacity-60 pointer-events-none"></div>
               
               <div className="absolute top-4 left-4 flex items-center gap-2 z-10">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-400/80 animate-ping"></span>
-                <span className="font-mono text-[10px] tracking-widest text-[#5c5852] dark:text-[#a39e95] uppercase">Live Sync Deck</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-red-400/80 motion-safe:animate-ping"></span>
+                <span className="text-xs text-[#5c5852] dark:text-[#a39e95]">Sample waveform</span>
               </div>
 
               {/* Circular waveform visualizer */}
@@ -351,12 +357,9 @@ const Home: React.FC = () => {
       <section id="features" className="py-20 md:py-24 px-6 border-t border-[#ebdcd0]/40 dark:border-[#201f1c]/80 bg-[#f4efe8] dark:bg-[#121210] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <h2 className="text-xs font-semibold font-mono tracking-widest text-[#385942] dark:text-[#7ea68a] uppercase">
-              Quiet Luxury Core
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-[#1c1c1c] dark:text-white font-serif">
+              Everything you need to localize a video, from script to final render.
             </h2>
-            <p className="text-3xl sm:text-4xl font-normal tracking-tight text-[#1c1c1c] dark:text-white font-serif">
-              Carefully crafted features to elevate your localization pipeline.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -371,7 +374,7 @@ const Home: React.FC = () => {
                 icon: Mic,
                 title: "Warm Acoustic Speaker Models",
                 desc: "Synthesize sentences in 100+ natural voice models that retain vocal nuances, breath pauses, and organic tones.",
-                badge: "Accoustics"
+                badge: "Voices"
               },
               {
                 icon: Video,
@@ -389,7 +392,7 @@ const Home: React.FC = () => {
                 icon: Shield,
                 title: "Private Asset Locker",
                 desc: "Your recordings are locked to your dashboard. Assets are never analyzed or shared for commercial foundational model runs.",
-                badge: "ISO Secure"
+                badge: "Private"
               },
               {
                 icon: Cpu,
@@ -400,7 +403,6 @@ const Home: React.FC = () => {
             ].map((feat, idx) => (
               <motion.div 
                 key={idx}
-                whileHover={{ y: -4, boxShadow: "0 10px 30px -10px rgba(0,0,0,0.1)" }}
                 className="group relative flex flex-col justify-between p-7 rounded-xl border border-[#ebdcd0]/70 dark:border-[#201f1c] bg-[#fdfdfc]/80 dark:bg-[#1c1c1a]/50 transition-all duration-300 cursor-default"
               >
                 <div className="space-y-4">
@@ -408,7 +410,7 @@ const Home: React.FC = () => {
                     <div className="p-2.5 rounded-full border border-[#ebdcd0] dark:border-[#201f1c] bg-transparent text-[#385942] dark:text-[#7ea68a] group-hover:bg-[#385942] group-hover:text-white dark:group-hover:bg-[#4b7358] dark:group-hover:text-black transition-colors duration-300">
                       <feat.icon className="w-4.5 h-4.5" />
                     </div>
-                    <span className="text-[9px] font-mono font-semibold px-2 py-0.5 rounded-full border border-[#ebdcd0] dark:border-[#201f1c] text-[#5c5852] dark:text-[#a39e95] bg-[#fdfdfc] dark:bg-[#121211]">
+                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-full border border-[#ebdcd0] dark:border-[#201f1c] text-[#5c5852] dark:text-[#a39e95] bg-[#fdfdfc] dark:bg-[#121211]">
                       {feat.badge}
                     </span>
                   </div>
@@ -431,12 +433,9 @@ const Home: React.FC = () => {
       <section id="how-it-works" className="py-20 md:py-24 px-6 border-t border-[#ebdcd0]/40 dark:border-[#201f1c]/80 bg-[#faf8f5] dark:bg-[#0d0d0c] relative transition-colors duration-300">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <h2 className="text-xs font-semibold font-mono tracking-widest text-[#385942] dark:text-[#7ea68a] uppercase">
-              The Process
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-[#1c1c1c] dark:text-white font-serif">
+              From script to synced video in three steps.
             </h2>
-            <p className="text-3xl sm:text-4xl font-normal tracking-tight text-[#1c1c1c] dark:text-white font-serif">
-              Dictate your visual direction in three phases.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -482,12 +481,9 @@ const Home: React.FC = () => {
       <section id="pricing" className="py-20 md:py-24 px-6 border-t border-[#ebdcd0]/40 dark:border-[#201f1c]/80 relative transition-colors duration-300 bg-[#f5f2eb] dark:bg-[#11110f]">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <h2 className="text-xs font-semibold font-mono tracking-widest text-[#385942] dark:text-[#7ea68a] uppercase">
-              Calm Tiers
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-[#1c1c1c] dark:text-white font-serif">
+              Simple plans, from first clip to full studio.
             </h2>
-            <p className="text-3xl sm:text-4xl font-normal tracking-tight text-[#1c1c1c] dark:text-white font-serif">
-              Simple plans for editorial workflows.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -518,8 +514,8 @@ const Home: React.FC = () => {
 
             {/* Pro Plan */}
             <div className="p-7.5 rounded-xl border-2 border-[#385942] dark:border-[#7ea68a] bg-[#fdfdfc] dark:bg-[#1c1c1a]/50 flex flex-col justify-between space-y-8 relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#385942] dark:bg-[#7ea68a] text-white dark:text-black text-[9px] font-mono font-bold tracking-wider uppercase">
-                Editor Choice
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#385942] dark:bg-[#7ea68a] text-white dark:text-black text-[11px] font-semibold">
+                Most popular
               </div>
               <div className="space-y-4 text-left">
                 <h3 className="font-semibold text-lg text-[#1c1c1c] dark:text-white font-sans">Pro</h3>
@@ -540,7 +536,7 @@ const Home: React.FC = () => {
                 to={isAuthenticated ? "/clips" : "/register"}
                 className="w-full text-center py-2.5 bg-[#385942] hover:bg-[#2d4735] dark:bg-[#4b7358] dark:hover:bg-[#3d5e48] text-white rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm"
               >
-                Claim Pro Trial 🎁
+                Start Pro trial
               </Link>
             </div>
 
@@ -605,8 +601,8 @@ const Home: React.FC = () => {
 
             {/* Product Links */}
             <div className="space-y-3.5 text-left">
-              <h4 className="text-xs font-mono font-semibold text-[#a39e95] uppercase tracking-widest">Product</h4>
-              <ul className="space-y-2 text-sm text-[#77746d] hover:text-zinc-205 font-sans">
+              <h4 className="text-sm font-semibold text-[#e5e1db]">Product</h4>
+              <ul className="space-y-2 text-sm text-[#77746d] hover:text-zinc-200 font-sans">
                 <li><button onClick={() => scrollToSection('features')} className="hover:text-white transition-colors cursor-pointer">Features</button></li>
                 <li><button onClick={() => scrollToSection('how-it-works')} className="hover:text-white transition-colors cursor-pointer">How It Works</button></li>
                 <li><button onClick={() => scrollToSection('demo')} className="hover:text-white transition-colors cursor-pointer">Showcase</button></li>
@@ -616,7 +612,7 @@ const Home: React.FC = () => {
 
             {/* Developer Links */}
             <div className="space-y-3.5 text-left">
-              <h4 className="text-xs font-mono font-semibold text-[#a39e95] uppercase tracking-widest">Developers</h4>
+              <h4 className="text-sm font-semibold text-[#e5e1db]">Developers</h4>
               <ul className="space-y-2 text-sm text-[#77746d] font-sans">
                 <li><a href="#" className="hover:text-white transition-colors">Documentation</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">API Reference</a></li>
@@ -627,7 +623,7 @@ const Home: React.FC = () => {
 
             {/* Legal Links */}
             <div className="space-y-3.5 text-left">
-              <h4 className="text-xs font-mono font-semibold text-[#a39e95] uppercase tracking-widest">Company</h4>
+              <h4 className="text-sm font-semibold text-[#e5e1db]">Company</h4>
               <ul className="space-y-2 text-sm text-[#77746d] font-sans">
                 <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>

@@ -32,8 +32,8 @@ const GenerateClips: React.FC = () => {
           <Clapperboard className="w-5.5 h-5.5" />
         </div>
         <div>
-          <h1 className="text-3xl font-normal font-serif text-[#1c1c1c] dark:text-white">Generate Content</h1>
-          <p className="text-[#5c5852] dark:text-[#a39e95] text-xs mt-0.5">Synchronize audio and video with AI.</p>
+          <h1 className="text-3xl font-normal font-serif text-[#1c1c1c] dark:text-white">Generate clips</h1>
+          <p className="text-[#5c5852] dark:text-[#a39e95] text-xs mt-0.5">Pick a video, a voice and a script to create a synced clip.</p>
         </div>
       </div>
 
@@ -41,22 +41,23 @@ const GenerateClips: React.FC = () => {
         {/* Config Form Card */}
         <Card className="col-span-1 bg-[#fdfdfc] dark:bg-[#121211] border-[#ebdcd0] dark:border-[#201f1c] h-fit shadow-md rounded-2xl">
           <CardHeader className="border-b border-[#ebdcd0]/60 dark:border-[#201f1c] pb-4">
-            <CardTitle className="text-xs font-semibold uppercase tracking-wider text-[#5c5852] dark:text-[#a39e95] flex items-center gap-2">
+            <CardTitle className="text-sm font-semibold text-[#5c5852] dark:text-[#a39e95] flex items-center gap-2">
               <Wand2 className="w-4 h-4 text-[#385942] dark:text-[#7ea68a]" />
-              Configuration
+              Clip settings
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-6 space-y-5">
             <div className="space-y-2.5">
-              <label className="text-xs font-semibold text-[#5c5852] dark:text-[#a39e95] flex items-center gap-2">
-                <Video className="w-4 h-4" /> Source Video
+              <label htmlFor="clip-video" className="text-xs font-semibold text-[#5c5852] dark:text-[#a39e95] flex items-center gap-2">
+                <Video className="w-4 h-4" /> Source video
               </label>
               <select
+                id="clip-video"
                 value={selectedVideo}
                 onChange={(e) => setSelectedVideo(e.target.value)}
                 className="w-full bg-[#fdfdfc] dark:bg-[#0d0d0c] border border-[#ebdcd0] dark:border-[#201f1c] rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[#385942] dark:focus:border-[#7ea68a] text-[#1c1c1c] dark:text-white transition-colors cursor-pointer"
               >
-                <option value="">Select a video...</option>
+                <option value="">Choose a video</option>
                 <option value="v1">Demo_Product_Launch.mp4</option>
                 <option value="v2">Tutorial_Part1.mp4</option>
                 <option value="v3">Customer_Testimonial.mp4</option>
@@ -64,15 +65,16 @@ const GenerateClips: React.FC = () => {
             </div>
 
             <div className="space-y-2.5">
-              <label className="text-xs font-semibold text-[#5c5852] dark:text-[#a39e95] flex items-center gap-2">
-                <Volume2 className="w-4 h-4" /> AI Voice
+              <label htmlFor="clip-voice" className="text-xs font-semibold text-[#5c5852] dark:text-[#a39e95] flex items-center gap-2">
+                <Volume2 className="w-4 h-4" /> Voice
               </label>
               <select
+                id="clip-voice"
                 value={selectedVoice}
                 onChange={(e) => setSelectedVoice(e.target.value)}
                 className="w-full bg-[#fdfdfc] dark:bg-[#0d0d0c] border border-[#ebdcd0] dark:border-[#201f1c] rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[#385942] dark:focus:border-[#7ea68a] text-[#1c1c1c] dark:text-white transition-colors cursor-pointer"
               >
-                <option value="">Select a voice...</option>
+                <option value="">Choose a voice</option>
                 <option value="voice1">Narrative - Deep Male</option>
                 <option value="voice2">Friendly Female</option>
                 <option value="voice3">News Anchor</option>
@@ -80,8 +82,9 @@ const GenerateClips: React.FC = () => {
             </div>
 
             <div className="space-y-2.5">
-              <label className="text-xs font-semibold text-[#5c5852] dark:text-[#a39e95]">Script / Text</label>
+              <label htmlFor="clip-script" className="text-xs font-semibold text-[#5c5852] dark:text-[#a39e95]">Script</label>
               <textarea
+                id="clip-script"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 className="w-full h-32 bg-[#fdfdfc] dark:bg-[#0d0d0c] border border-[#ebdcd0] dark:border-[#201f1c] rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#385942] dark:focus:border-[#7ea68a] text-[#1c1c1c] dark:text-white resize-none transition-colors placeholder:text-zinc-400 dark:placeholder:text-zinc-700"
@@ -96,13 +99,13 @@ const GenerateClips: React.FC = () => {
             >
               {isGenerating ? (
                 <>
-                  <Sparkles className="w-4 h-4 animate-spin" />
-                  Generating...
+                  <Sparkles className="w-4 h-4 motion-safe:animate-spin" />
+                  Generating…
                 </>
               ) : (
                 <>
                   <Sparkles className="w-4 h-4" />
-                  Generate Clip
+                  Generate clip
                 </>
               )}
             </button>
@@ -117,11 +120,12 @@ const GenerateClips: React.FC = () => {
           <div className="text-center space-y-4 relative z-10">
             <button 
               onClick={handleGenerate}
+              aria-label="Generate clip"
               className="w-14 h-14 bg-[#faf8f5] dark:bg-[#0d0d0c] rounded-full flex items-center justify-center mx-auto border border-[#ebdcd0] dark:border-[#201f1c] shadow-sm hover:scale-105 transition-transform cursor-pointer"
             >
               <Play className="w-5 h-5 text-[#385942] dark:text-[#7ea68a] ml-0.5 fill-current" />
             </button>
-            <p className="text-xs text-[#5c5852] dark:text-[#a39e95] font-semibold">Preview will appear here</p>
+            <p className="text-xs text-[#5c5852] dark:text-[#a39e95] font-semibold">Your clip will appear here</p>
           </div>
         </div>
       </div>
